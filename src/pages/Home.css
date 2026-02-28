@@ -1,0 +1,74 @@
+/* ══════════════════════════════════════════════
+   PALETA: Negro profundo + Gris carbón + Púrpura
+   que parece negro — sobrio y técnico
+   ══════════════════════════════════════════════ */
+:root {
+  /* Fondos */
+  --color-bg:           #0E0E12;   /* Negro con toque azulado */
+  --color-card:         #16161D;   /* Gris carbón muy oscuro */
+  --color-input-bg:     #1C1C25;   /* Input ligeramente más claro */
+
+  /* Bordes */
+  --color-border:       #2A2A38;   /* Gris oscuro, apenas visible */
+
+  /* Textos */
+  --color-text:         #DDDDE8;   /* Blanco frío */
+  --color-muted:        #6B6B82;   /* Gris medio — texto secundario */
+
+  /* Púrpura — protagonista sutil */
+  --color-purple:       #2E1F4A;   /* Púrpura muy oscuro, casi negro */
+  --color-purple-mid:   #4A3270;   /* Púrpura medio para gradientes */
+  --color-purple-dark:  #1A1030;   /* Más oscuro para hover */
+  --color-purple-glow:  #7B5EA7;   /* Tono claro solo para acentos finos */
+}
+
+/* ── Header ── */
+.app-toolbar {
+  --background: #09090D;           /* Negro puro en el header */
+  --border-width: 0;
+  position: relative;
+}
+
+/* Línea de gradiente debajo del header — el único detalle de color */
+.toolbar-accent-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-purple-mid) 30%,
+    var(--color-purple-glow) 60%,
+    transparent 100%
+  );
+}
+
+.app-title {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 18px !important;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  color: #DDDDE8 !important;
+  text-transform: uppercase;
+}
+
+/* ── Contenido ── */
+.main-content {
+  --background: var(--color-bg);
+  /* Gradiente radial sutil — como si hubiese una fuente de luz púrpura lejana */
+  background:
+    radial-gradient(
+      ellipse 70% 40% at 50% 0%,
+      rgba(46, 31, 74, 0.35) 0%,
+      transparent 70%
+    ),
+    var(--color-bg);
+}
+
+.container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
