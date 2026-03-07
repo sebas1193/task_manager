@@ -1,47 +1,31 @@
-import React, { useState } from 'react';
-import {
-  IonPage,
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonContent,
-} from '@ionic/react';
+import { useEffect } from "react";
+import { useHistory } from "react-router-dom";
+import { IonPage, IonContent, IonButton } from "@ionic/react";
+import ListContacts from "../components/list_contacts";
 
-import TaskForm from '../components/Taskform';
-import TaskList from '../components/Tasklist';
-import './Home.css';
+function Home() {
+  const history = useHistory();
 
-const Home: React.FC = () => {
-  const [tasks, setTasks] = useState<string[]>([]);
+  useEffect(() => {
+    const logged = localStorage.getItem("logged");
+    if (!logged) {
+      history.push("/login");
+    }
+  }, []);
 
-  const handleTaskAdded = (newTask: string) => {
-    setTasks([...tasks, newTask]);
-  };
-
-  const handleTaskDeleted = (index: number) => {
-    setTasks(tasks.filter((_, i) => i !== index));
+  const handleLogout = () => {
+    localStorage.removeItem("logged");
+    history.push("/login");
   };
 
   return (
     <IonPage>
-
-      <IonHeader>
-        <IonToolbar className="app-toolbar">
-          {/* Línea decorativa de gradiente debajo del header */}
-          <div className="toolbar-accent-line" />
-          <IonTitle className="app-title">TASKMASTER</IonTitle>
-        </IonToolbar>
-      </IonHeader>
-
-      <IonContent className="main-content">
-        <div className="container">
-          <TaskForm onTaskAdded={handleTaskAdded} />
-          <TaskList tasks={tasks} onTaskDeleted={handleTaskDeleted} />
-        </div>
+      <IonContent>
+        <IonButton onClick={handleLogout}>Cerrar sesión</IonButton>
+        <ListContacts />
       </IonContent>
-
     </IonPage>
   );
-};
+}
 
 export default Home;
